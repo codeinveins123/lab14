@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров</title>
+    <link rel="stylesheet" href = "{% static 'store/style.css' %}">
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+    <h1>Каталог товаров</h1>
+
+    <div class="categories">
+        <a href="?sort={{ selected_sort }}&search={{ search_query }}"
+        class="{% if not selected_category %}active{% endif %}">
+            Все товары
+        </a>
+
+        {% for category in categories %}
+            <a href="?category={{ category.slug }}&sort={{ selected_sort }}&search={{ search_query }}"
+            class="{% if selected_category == category.slug %}active{% endif %}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+        
+        <form method="GET">
+            {% if selected_category %}
+                <input type="hidden" name="category" value="{{ selected_category }}">
+            {% endif %}
+
+            <input type="hidden" name="search" value="{{ search_query }}">
+
+            <select name="sort" onchange="this.form.submit()">
+                <option value="-price" {% if selected_sort == '-price' %}selected{% endif %}>Сначала дорогие</option>
+                <option value="price" {% if selected_sort == 'price' %}selected{% endif %}>Сначала дешёвые</option>
+                <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>По имени</option>
+                <option value="image" {% if selected_sort == 'image' %}selected{% endif %}>С изображением</option>
+            </select>
+        </form>
+
+        <form method="GET">
+            {% if selected_category %}
+                <input type="hidden" name="category" value="{{ selected_category }}">
+            {% endif %}
+
+            <input type="hidden" name="sort" value="{{ selected_sort }}">
+
+            <input type="text" name="search" placeholder="Название товара..."
+                value="{{ search_query }}">
+
+            <button type="submit">Найти</button>
+        </form>
+
+    </div>
+
+    <div class="pagination">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                {% if selected_category %}
+                    <a href="?category={{ selected_category }}&page=1&sort={{ selected_sort }}&search={{ search_query }}">Первая</a>
+                    <a href="?category={{ selected_category }}&page={{ page_obj.previous_page_number }}&sort={{ selected_sort }}&search={{ search_query }}">Назад</a>
+                {% else %}
+                    <a href="?page=1&sort={{ selected_sort }}&search={{ search_query }}">Первая</a>
+                    <a href="?page={{ page_obj.previous_page_number }}&sort={{ selected_sort }}&search={{ search_query }}">Назад</a>
+                {% endif %}
+            {% endif %}
+
+            <span class="current">
+                Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                {% if selected_category %}
+                    <a href="?category={{ selected_category }}&page={{ page_obj.next_page_number }}&sort={{ selected_sort }}&search={{ search_query }}">Вперед</a>
+                    <a href="?category={{ selected_category }}&page={{ page_obj.paginator.num_pages }}&sort={{ selected_sort }}&search={{ search_query }}">Последняя</a>
+                {% else %}
+                    <a href="?page={{ page_obj.next_page_number }}&sort={{ selected_sort }}&search={{ search_query }}">Вперед</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}&sort={{ selected_sort }}&search={{ search_query }}">Последняя</a>
+                {% endif %}
+            {% endif %}
+        </span>
+    </div>
+
+    <div class="products">
+        {% for product in page_obj.object_list %}
+            <div class="product">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% endif %}
+
+                <h2>{{ product.name }}</h2>
+
+                <p>Категория: {{ product.category.name }}</p>
+
+                <p class="price">{{ product.price }} $</p>
+
+                <button type="button"
+                        onclick="toggleDescription('description-{{ product.id }}', this)">
+                    Показать описание
+                </button>
+
+                <p class="description" id="description-{{ product.id }}">
+                    {% if product.description %}
+                        {{ product.description }}
+                    {% else %}
+                        Описание отсутствует.
+                    {% endif %}
+                </p>
+            </div>
+        {% empty %}
+            <p>В этой категории пока нет доступных товаров.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+        function toggleDescription(id, button) {
+            const description = document.getElementById(id);
+
+            if (description.style.display === "block") {
+                description.style.display = "none";
+                button.textContent = "Показать описание";
+            } else {
+                description.style.display = "block";
+                button.textContent = "Скрыть описание";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+
+.my-navbar {
+    background-color: #1c4d26;
+    padding: 10px 20px;
+}
+
+.my-navbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px; /* Отступ между пунктами меню */
+}
+
+.my-navbar li a {
+    color: white;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+
+.my-navbar li a:hover {
+    text-decoration: underline;
+}

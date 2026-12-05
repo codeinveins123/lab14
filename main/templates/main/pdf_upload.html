@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Converter</title>
+</head>
+<body>
+
+    <h1>Загрузка PDF</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="pdf_file" accept=".pdf" required>
+        <button type="submit">Загрузить</button>
+    </form>
+
+    {% if html_content %}
+        <h2>Результат</h2>
+
+        <iframe
+            srcdoc="{{ html_content|escape }}"
+            width="100%"
+            height="900">
+        </iframe>
+    {% endif %}
+
+</body>
+</html>
