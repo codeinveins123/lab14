@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль</title>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="profile-container">
+        <h1>Личный кабинет</h1>
+        <div class="profile-card">
+            <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email|default:"Не указан" }}</p>
+            <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y H:i" }}</p>
+        </div>
+        <div class="profile-actions" style="margin-top: 20px;">
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Выйти из аккаунта</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

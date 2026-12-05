@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация</title>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <h2>Авторизация</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Авторизоваться</button>
+    </form>
+    <a href = "{% url 'register' %}" >Нет аккаунта</a>
+</body>
+</html>
